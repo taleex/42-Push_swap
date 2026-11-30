@@ -4,19 +4,22 @@
 - [ ] Agree on the structs in push_swap.h (everything depends on this) - both
 
 ## Pending
-- [ ] Create operations file
+- [ ] 5. Sorting algorithms
+- [ ] 6. Delivery
 
 ## Done
-- [x] Makefile integration with ft_printf + libft -> **jorgferr**
-- [x] Input handling -> **luisdos**
-- [x] Stack initialization -> **luisdos**
+- [x]  0. Setup -> **jorgferr**
+- [x] 1. Input handling -> **luisdos**
+- [x] 2. Stack initialization -> **luisdos**
+- [x] 3. Stack operations -> **jorgferr/luisdos**
+- [x] 4. Disorder metric -> **jorgferr**
 ---
 
 ## Tasks
 
 ### 0. Setup
-- [ ] push_swap.h (node struct, stack struct, prototypes)
-- [ ] Makefile (NAME, all, clean, fclean, re, builds libft too)
+- [x] Basic setup of push_swap.h (node struct, stack struct, prototypes) **jorgferr**
+- [x] Makefile (NAME, all, clean, fclean, re, builds libft too) **jorgferr**
 
 ### 1. Input handling
 - [x] Error function: prints "Error\n" and exits - **luisdos**
@@ -39,13 +42,13 @@
 - [x] Each operation outputs its name (see notes: sequence must be returned at the end)
 
 ### 4. Disorder metric
-- [ ] Function that computes disorder of stack A (before any move)
-- [ ] Test: sorted gives 0, reversed gives 1
+- [x] Function that computes disorder of stack A (before any move)
+- [x] Test: sorted gives 0, reversed gives 1
 
 ### 5. Sorting algorithms
-- [ ] Simple, O(n²): bubble sort adaptation
-- [ ] Medium, O(n√n): chunk-based sorting (√n chunks)
-- [ ] Complex, O(n log n): radix sort (LSD or MSD)
+- [x] Simple, O(n²): selection sort adaptation - **jorgferr**
+- [x] Medium, O(n√n): chunk-based sorting (√n chunks) - **jorgferr**
+- [x] Complex, O(n log n): radix sort (LSD or MSD)
 - [ ] Adaptive: picks the strategy from the disorder
   - disorder < 0.2 -> simple
   - 0.2 <= disorder < 0.5 -> medium
@@ -81,7 +84,7 @@
 - Calculation: count the errors and divide (see the correction below).
 
 ### Required strategies
-1. Simple, O(n²) (at least one): bubble sort adaptation (chosen)
+1. Simple, O(n²): selection sort adaptation (minimum extraction chosen)
 2. Medium, O(n√n) (at least one): chunk-based sorting (√n chunks)
 3. Complex, O(n log n) (at least one): radix sort adaptation (LSD or MSD)
 4. Custom adaptive algorithm (our design):

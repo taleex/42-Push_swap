@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_swap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: username <username@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jorgferr <jorgferr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/21 10:29:28 by username          #+#    #+#             */
-/*   Updated: 2026/11/21 12:07:41 by username         ###   ########.fr       */
+/*   Created: 2026/11/25 11:26:22 by jorgferr          #+#    #+#             */
+/*   Updated: 2026/11/26 14:26:59 by jorgferr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../../push_swap.h"
 
 void	ft_swap_top(t_stack *stack)
 {
@@ -35,18 +35,18 @@ void	ft_swap_top(t_stack *stack)
 void	ft_sa(t_stack *a)
 {
 	ft_swap_top(a);
-	ft_putendl_fd("sa", 1);
+	ft_printf("sa\n");
 }
 
 void	ft_sb(t_stack *b)
 {
 	ft_swap_top(b);
-	ft_putendl_fd("sb", 1);
+	ft_printf("sb\n");
 }
 
 void	ft_ss(t_stack *a, t_stack *b)
 {
 	ft_swap_top(a);
 	ft_swap_top(b);
-	ft_putendl_fd("ss", 1);
+	ft_printf("ss\n");
 }
