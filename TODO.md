@@ -32,11 +32,11 @@
 - [x] Free everything at exit (also on error) - **luisdos**
 
 ### 3. Stack operations (operations.c, or split into several files)
-- [ ] Swap: `sa`, `sb`, `ss` - **jorgferr**
-- [ ] Push: `pa`, `pb` - **jorgferr**
+- [x] Swap: `sa`, `sb`, `ss` - **jorgferr**
+- [x] Push: `pa`, `pb` - **jorgferr**
 - [x] Rotate: `ra`, `rb`, `rr` **luisdos**
 - [x] Reverse rotate: `rra`, `rrb`, `rrr` **luisdos**
-- [ ] Each operation outputs its name (see notes: sequence must be returned at the end)
+- [x] Each operation outputs its name (see notes: sequence must be returned at the end)
 
 ### 4. Disorder metric
 - [ ] Function that computes disorder of stack A (before any move)
