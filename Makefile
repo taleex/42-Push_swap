@@ -20,7 +20,7 @@ RM = rm -f
 LIBFT_PRINTF_DIR = ./ft_printf
 LIBFTPRINTF = $(LIBFT_PRINTF_DIR)/libftprintf.a
 
-SRCS = ft_disorder.c ft_parse_args.c ft_error.c ft_strategy.c push_swap.c
+SRCS = ft_disorder.c ft_parse_args.c ft_error.c ft_strategy.c push_swap.c ft_stats.c
 SRC_OPERATIONS = ft_push.c  ft_reverse_rotate.c  ft_rotate.c  ft_swap.c
 SRC_STRATEGY = ft_sort_medium.c  ft_sort_simple.c ft_sort_complex.c\
 ft_sort_utils.c

@@ -28,6 +28,7 @@
 - [x] Check duplicates - **luisdos**
 - [x] Parse optional flag (--simple, --medium, --complex, --adaptive); default is adaptive - **luisdos**
 - [x] Recognize benchmark - **luisdos**
+- [x] Benchmark calculation - **luisdos**
 
 ### 2. Stack initialization
 - [x] Build stack A from the arguments - **luisdos**
@@ -49,7 +50,7 @@
 - [x] Simple, O(n²): selection sort adaptation - **jorgferr**
 - [x] Medium, O(n√n): chunk-based sorting (√n chunks) - **jorgferr**
 - [x] Complex, O(n log n): radix sort (LSD or MSD)
-- [ ] Adaptive: picks the strategy from the disorder
+- [x] Adaptive: picks the strategy from the disorder - **luisdos**
   - disorder < 0.2 -> simple
   - 0.2 <= disorder < 0.5 -> medium
   - disorder >= 0.5 -> complex
