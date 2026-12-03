@@ -26,7 +26,7 @@ typedef struct s_node
 	struct s_node	*prev;
 }	t_node;
 
-typedef struct	s_stats
+typedef struct s_stats
 {
 	size_t	total;
 	size_t	sa;
@@ -47,7 +47,7 @@ typedef struct s_stack
 	t_node	*bottom;
 	t_node	*top;
 	int		size;
-	t_stats *stats;
+	t_stats	*stats;
 }	t_stack;
 
 typedef enum e_strategy
@@ -81,15 +81,18 @@ int			ft_stack_build(t_stack *stack, char **numbers);
 //Strategy
 t_strategy	ft_parse_strategy(const char *arg);
 t_strategy	ft_select_strategy(t_strategy requested, double disorder);
-void	ft_sort_stack(t_stack *a, t_stack *b, t_options *sort);
+void		ft_sort_stack(t_stack *a, t_stack *b, t_options *sort);
 
 //Bench check
 t_bench		ft_is_bench_flag(const char *arg);
 //Bench init
-void    ft_init_stats(t_stats *bench);
+void		ft_init_stats(t_stats *bench);
 //Bench print
-void    ft_putsize_fd(size_t size, int  fd);
-void    ft_print_counter(char *text, size_t value);
+void		ft_putsize_fd(size_t size, int fd);
+void		ft_print_counter(char *text, size_t value);
+void		ft_print_stats(t_stats *stats);
+void		ft_print_disorder(double disorder);
+void		ft_print_strategy(t_strategy requested, t_strategy selected);
 
 //Error handling
 void		ft_error_exit(void);
@@ -110,6 +113,11 @@ void		ft_index_stack(t_stack *stack);
 void		ft_simple_sort(t_stack *a, t_stack *b);
 void		ft_sort_medium(t_stack *a, t_stack *b);
 void		ft_sort_complex(t_stack *a, t_stack *b);
+//Strategies optimization
+int			ft_rotation_cost(int position, int size);
+int			ft_pair_cost(int first_pos, int second_pos, int size);
+int			ft_index_position(t_stack *stack, int target);
+int			ft_prefer_second(t_stack *b);
 
 //Swap functions
 void		ft_swap_top(t_stack *stack);

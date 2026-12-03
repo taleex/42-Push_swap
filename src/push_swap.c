@@ -17,7 +17,7 @@ int	main(int argc, char **argv)
 	t_stack		a;
 	t_stack		b;
 	t_options	options;
-	t_stats	stats;
+	t_stats		stats;
 
 	if (argc < 2)
 		return (0);
@@ -32,6 +32,8 @@ int	main(int argc, char **argv)
 		ft_error_exit();
 	}
 	ft_sort_stack(&a, &b, &options);
+	if (options.bench == BENCH)
+		ft_print_stats(&stats);
 	ft_stack_clear(&a);
 	ft_stack_clear(&b);
 	return (0);

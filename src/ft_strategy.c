@@ -49,17 +49,23 @@ t_strategy	ft_select_strategy(t_strategy requested, double disorder)
 
 void	ft_sort_stack(t_stack *a, t_stack *b, t_options *sort)
 {
-	double disorder;
+	double		disorder;
 	t_strategy	strategy;
 
 	disorder = ft_disorder(a);
 	strategy = ft_select_strategy(sort->strategy, disorder);
-	if (disorder == 0)
-		return ;
-	if (strategy == STRATEGY_SIMPLE)
-		return (ft_simple_sort(a, b));
-	if (strategy == STRATEGY_MEDIUM)
-		return (ft_sort_medium(a, b));
-	else
-		return (ft_sort_complex(a, b));
+	if (disorder != 0.0)
+	{
+		if (strategy == STRATEGY_SIMPLE)
+			ft_simple_sort(a, b);
+		else if (strategy == STRATEGY_MEDIUM)
+			ft_sort_medium(a, b);
+		else
+			ft_sort_complex(a, b);
+	}
+	if (sort->bench == BENCH)
+	{
+		ft_print_disorder(disorder);
+		ft_print_strategy(sort->strategy, strategy);
+	}
 }
