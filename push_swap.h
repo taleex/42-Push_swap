@@ -118,6 +118,8 @@ int			ft_rotation_cost(int position, int size);
 int			ft_pair_cost(int first_pos, int second_pos, int size);
 int			ft_index_position(t_stack *stack, int target);
 int			ft_prefer_second(t_stack *b);
+void		ft_bring_min_top(t_stack *a);
+void		ft_sort_small(t_stack *a, t_stack *b);
 
 //Swap functions
 void		ft_swap_top(t_stack *stack);

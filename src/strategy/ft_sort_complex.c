@@ -42,8 +42,21 @@ static void	ft_radix(t_stack *a, t_stack *b, int i)
 			ft_pb(a, b);
 		j++;
 	}
-	while (b->size > 0)
-		ft_pa(a, b);
+}
+
+static void	ft_radix_b(t_stack *a, t_stack *b, int bit)
+{
+	int	size;
+
+	size = b->size;
+	while (size > 0)
+	{
+		if (((b->top->index >> bit) & 1) == 1)
+			ft_pa(a, b);
+		else
+			ft_rb(b);
+		size--;
+	}
 }
 
 void	ft_sort_complex(t_stack *a, t_stack *b)
@@ -60,5 +73,9 @@ void	ft_sort_complex(t_stack *a, t_stack *b)
 	{
 		ft_radix(a, b, i);
 		i++;
+		if (i < max_digits)
+			ft_radix_b(a, b, i);
 	}
+	while (b->size > 0)
+		ft_pa(a, b);
 }

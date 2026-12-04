@@ -51,12 +51,18 @@ void	ft_sort_stack(t_stack *a, t_stack *b, t_options *sort)
 {
 	double		disorder;
 	t_strategy	strategy;
+	int			use_small_sort;
 
 	disorder = ft_disorder(a);
 	strategy = ft_select_strategy(sort->strategy, disorder);
+	use_small_sort = (a->size <= 5 && sort->strategy == STRATEGY_ADAPTIVE);
+	if (use_small_sort && a->size > 3)
+		strategy = STRATEGY_SIMPLE;
 	if (disorder != 0.0)
 	{
-		if (strategy == STRATEGY_SIMPLE)
+		if (a->size <= 3 || use_small_sort)
+			ft_sort_small(a, b);
+		else if (strategy == STRATEGY_SIMPLE)
 			ft_simple_sort(a, b);
 		else if (strategy == STRATEGY_MEDIUM)
 			ft_sort_medium(a, b);
