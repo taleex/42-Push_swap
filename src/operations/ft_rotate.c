@@ -31,12 +31,16 @@ void	ft_ra(t_stack *a)
 {
 	ft_rotate(a);
 	ft_putendl_fd("ra", 1);
+	a->stats->total++;
+	a->stats->ra++;
 }
 
 void	ft_rb(t_stack *b)
 {
 	ft_rotate(b);
 	ft_putendl_fd("rb", 1);
+	b->stats->total++;
+	b->stats->rb++;
 }
 
 void	ft_rr(t_stack *a, t_stack *b)
@@ -44,4 +48,6 @@ void	ft_rr(t_stack *a, t_stack *b)
 	ft_rotate(a);
 	ft_rotate(b);
 	ft_putendl_fd("rr", 1);
+	a->stats->total++;
+	b->stats->rr++;
 }

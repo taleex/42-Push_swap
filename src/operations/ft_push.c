@@ -52,11 +52,19 @@ static int	ft_push(t_stack *src, t_stack *dest)
 void	ft_pa(t_stack *a, t_stack *b)
 {
 	if (ft_push(b, a))
+	{
 		ft_printf("pa\n");
+		a->stats->total++;
+		b->stats->pa++;
+	}
 }
 
 void	ft_pb(t_stack *a, t_stack *b)
 {
 	if (ft_push(a, b))
+	{
 		ft_printf("pb\n");
+		a->stats->total++;
+		b->stats->pb++;
+	}
 }

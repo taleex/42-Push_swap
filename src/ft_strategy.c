@@ -35,3 +35,43 @@ t_bench	ft_is_bench_flag(const char *arg)
 		return (BENCH);
 	return (BENCH_INVALID);
 }
+
+t_strategy	ft_select_strategy(t_strategy requested, double disorder)
+{
+	if (requested != STRATEGY_ADAPTIVE)
+		return (requested);
+	if (disorder < 0.2)
+		return (STRATEGY_SIMPLE);
+	if (disorder < 0.5)
+		return (STRATEGY_MEDIUM);
+	return (STRATEGY_COMPLEX);
+}
+
+void	ft_sort_stack(t_stack *a, t_stack *b, t_options *sort)
+{
+	double		disorder;
+	t_strategy	strategy;
+	int			use_small_sort;
+
+	disorder = ft_disorder(a);
+	strategy = ft_select_strategy(sort->strategy, disorder);
+	use_small_sort = (a->size <= 5 && sort->strategy == STRATEGY_ADAPTIVE);
+	if (use_small_sort && a->size > 3)
+		strategy = STRATEGY_SIMPLE;
+	if (disorder != 0.0)
+	{
+		if (a->size <= 3 || use_small_sort)
+			ft_sort_small(a, b);
+		else if (strategy == STRATEGY_SIMPLE)
+			ft_simple_sort(a, b);
+		else if (strategy == STRATEGY_MEDIUM)
+			ft_sort_medium(a, b);
+		else
+			ft_sort_complex(a, b);
+	}
+	if (sort->bench == BENCH)
+	{
+		ft_print_disorder(disorder);
+		ft_print_strategy(sort->strategy, strategy);
+	}
+}
