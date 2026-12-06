@@ -6,7 +6,7 @@
 #    By: username <username@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/25 11:27:34 by jorgferr          #+#    #+#              #
-#    Updated: 2026/12/05 11:37:57 by username         ###   ########.fr        #
+#    Updated: 2026/12/06 16:14:13 by username         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,7 @@ LIBFTPRINTF = $(LIBFT_PRINTF_DIR)/libftprintf.a
 SRCS = ft_disorder.c ft_parse_args.c ft_error.c ft_strategy.c push_swap.c ft_stats.c
 SRC_OPERATIONS = ft_push.c  ft_reverse_rotate.c  ft_rotate.c  ft_swap.c
 SRC_STRATEGY = ft_sort_medium.c  ft_sort_simple.c ft_sort_complex.c\
-ft_sort_utils.c ft_print_strategy.c ft_medium_cost.c
+ft_sort_utils.c ft_print_strategy.c ft_medium_cost.c ft_sort_small.c
 SRC_STACK = ft_stack_build.c  ft_stack_helpers.c
 
 SRC = $(addprefix src/, $(SRCS)) $(addprefix src/strategy/, $(SRC_STRATEGY))\
