@@ -6,7 +6,7 @@
 /*   By: jorgferr <jorgferr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:26:29 by jorgferr          #+#    #+#             */
-/*   Updated: 2026/12/08 15:39:20 by jorgferr         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:46:09 by jorgferr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,7 @@ int	main(int argc, char **argv)
 	ft_stack_clear(&a);
 	ft_stack_clear(&b);
 	if (options.strategy == STRATEGY_COUNT)
-	{
 		ft_putstr_fd("total_ops:", 0);
 		ft_putnbr_fd(stats.total, 0);
-	}
-
 	return (0);
 }
