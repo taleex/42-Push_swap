@@ -14,18 +14,22 @@
 
 static void	ft_push_chunk(t_stack *a, t_stack *b, int start, int end)
 {
-	int	size;
-	int	i;
+	int	remaining;
+	int	middle;
 
-	size = a->size;
-	i = 0;
-	while (i < size)
+	remaining = end - start;
+	middle = start + (end - start) / 2;
+	while (remaining > 0)
 	{
-		if (a->top->index >= start && end > a->top->index)
+		if (a->top->index >= start && a->top->index < end)
+		{
 			ft_pb(a, b);
+			remaining--;
+			if (b->size > 1 && b->top->index < middle)
+				ft_rb(b);
+		}
 		else
 			ft_ra(a);
-		i++;
 	}
 }
 
@@ -62,8 +66,19 @@ static void	ft_push_back(t_stack *a, t_stack *b)
 	while (b->size > 0)
 	{
 		target = b->size - 1;
-		ft_bring_top_index(b, target);
-		ft_pa(a, b);
+		if (ft_prefer_second(b))
+		{
+			ft_bring_top_index(b, target - 1);
+			ft_pa(a, b);
+			ft_bring_top_index(b, target);
+			ft_pa(a, b);
+			ft_sa(a);
+		}
+		else
+		{
+			ft_bring_top_index(b, target);
+			ft_pa(a, b);
+		}
 	}
 }
 
@@ -81,11 +96,14 @@ void	ft_sort_medium(t_stack *a, t_stack *b)
 	while (chunk_size <= size / chunk_size)
 		chunk_size++;
 	chunk_size--;
+	chunk_size = chunk_size * 3;
 	start = 0;
 	ft_index_stack(a);
 	while (start < size)
 	{
 		end = start + chunk_size;
+		if (end > size)
+			end = size;
 		ft_push_chunk(a, b, start, end);
 		start = end;
 	}

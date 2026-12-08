@@ -12,7 +12,7 @@
 
 #include "../../push_swap.h"
 
-static void	ft_bring_min_top(t_stack *a)
+void	ft_bring_min_top(t_stack *a)
 {
 	t_node	*node;
 	t_node	*min;

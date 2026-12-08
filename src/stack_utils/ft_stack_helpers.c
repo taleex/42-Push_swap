@@ -12,11 +12,12 @@
 
 #include "../../push_swap.h"
 
-void	ft_stack_init(t_stack *stack)
+void	ft_stack_init(t_stack *stack, t_stats *stats)
 {
 	stack->top = NULL;
 	stack->bottom = NULL;
 	stack->size = 0;
+	stack->stats = stats;
 }
 
 t_node	*ft_node_new(int value)
@@ -61,5 +62,5 @@ void	ft_stack_clear(t_stack *stack)
 		free(current);
 		current = next;
 	}
-	ft_stack_init(stack);
+	ft_stack_init(stack, stack->stats);
 }
